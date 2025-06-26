@@ -23,20 +23,21 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="w-full h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black relative overflow-hidden">
+      <div className="w-full h-screen bg-gradient-to-br from-indigo-950 via-purple-950 to-black relative overflow-hidden">
         
         {/* Animated Background */}
         <div className="absolute inset-0 overflow-hidden">
           {/* Dynamic plasma background */}
           <div className="absolute inset-0 animate-plasma opacity-30"></div>
           
-          {/* Floating orbs with stronger movement */}
-          <div className="absolute top-1/4 left-1/6 w-96 h-96 bg-gradient-to-r from-cyan-400/20 to-blue-600/15 rounded-full blur-3xl animate-pulse-glow animate-drift shadow-2xl shadow-cyan-500/20"></div>
-          <div className="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-blue-500/15 to-purple-600/20 rounded-full blur-3xl animate-pulse-glow animate-drift delay-1000 shadow-2xl shadow-blue-500/20"></div>
-          <div className="absolute top-1/2 left-3/4 w-64 h-64 bg-gradient-to-r from-purple-500/12 to-pink-600/18 rounded-full blur-3xl animate-pulse-glow animate-drift delay-2000 shadow-2xl shadow-purple-500/20"></div>
-          <div className="absolute top-1/6 right-1/6 w-48 h-48 bg-gradient-to-r from-emerald-500/10 to-cyan-600/15 rounded-full blur-2xl animate-pulse-glow animate-drift delay-3000 shadow-xl shadow-emerald-500/20"></div>
-          <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-gradient-to-r from-indigo-500/15 to-violet-600/20 rounded-full blur-3xl animate-pulse-glow animate-drift delay-4000 shadow-2xl shadow-indigo-500/20"></div>
-          <div className="absolute top-1/3 left-1/2 w-72 h-72 bg-gradient-to-r from-teal-500/12 to-cyan-600/18 rounded-full blur-3xl animate-pulse-glow animate-drift delay-5000 shadow-2xl shadow-teal-500/20"></div>
+          {/* Enhanced floating orbs with vibrant colors */}
+          <div className="absolute top-1/4 left-1/6 w-96 h-96 bg-gradient-to-r from-cyan-400/30 via-blue-500/25 to-transparent rounded-full blur-3xl animate-pulse-glow animate-drift shadow-2xl shadow-cyan-400/40"></div>
+          <div className="absolute top-3/4 right-1/4 w-80 h-80 bg-gradient-to-r from-purple-500/25 via-violet-500/30 to-transparent rounded-full blur-3xl animate-pulse-glow animate-drift delay-1000 shadow-2xl shadow-purple-500/40"></div>
+          <div className="absolute top-1/2 left-3/4 w-64 h-64 bg-gradient-to-r from-pink-500/20 via-fuchsia-500/25 to-transparent rounded-full blur-3xl animate-pulse-glow animate-drift delay-2000 shadow-2xl shadow-pink-500/35"></div>
+          <div className="absolute top-1/6 right-1/6 w-48 h-48 bg-gradient-to-r from-green-400/15 via-emerald-400/20 to-transparent rounded-full blur-2xl animate-pulse-glow animate-drift delay-3000 shadow-xl shadow-emerald-400/30"></div>
+          <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-gradient-to-r from-blue-500/20 via-indigo-500/25 to-transparent rounded-full blur-3xl animate-pulse-glow animate-drift delay-4000 shadow-2xl shadow-indigo-500/35"></div>
+          <div className="absolute top-1/3 left-1/2 w-72 h-72 bg-gradient-to-r from-teal-400/18 via-teal-400/22 to-transparent rounded-full blur-3xl animate-pulse-glow animate-drift delay-5000 shadow-2xl shadow-teal-400/30"></div>
+          <div className="absolute bottom-1/6 right-1/3 w-56 h-56 bg-gradient-to-r from-orange-400/15 via-orange-400/20 to-transparent rounded-full blur-2xl animate-pulse-glow animate-drift delay-6000 shadow-xl shadow-orange-400/25"></div>
           
           {/* Enhanced floating particles */}
           <div className="absolute inset-0">
