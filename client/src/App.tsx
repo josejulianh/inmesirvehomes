@@ -25,6 +25,118 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <div className="w-full h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black relative overflow-hidden">
         
+        {/* Animated Background */}
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Floating orbs */}
+          <div className="absolute top-1/4 left-1/6 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-glow animate-drift"></div>
+          <div className="absolute top-3/4 right-1/4 w-64 h-64 bg-blue-500/8 rounded-full blur-3xl animate-pulse-glow animate-drift delay-1000"></div>
+          <div className="absolute top-1/2 left-3/4 w-48 h-48 bg-purple-500/6 rounded-full blur-3xl animate-pulse-glow animate-drift delay-2000"></div>
+          <div className="absolute top-1/6 right-1/6 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl animate-pulse-glow animate-drift delay-3000"></div>
+          <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-indigo-500/7 rounded-full blur-3xl animate-pulse-glow animate-drift delay-4000"></div>
+          
+          {/* Floating particles */}
+          <div className="absolute inset-0">
+            {Array.from({ length: 30 }).map((_, i) => (
+              <div
+                key={i}
+                className={`absolute rounded-full animate-float ${
+                  i % 3 === 0 ? 'w-1 h-1 bg-cyan-400/40' : 
+                  i % 3 === 1 ? 'w-0.5 h-0.5 bg-blue-300/30' : 
+                  'w-2 h-2 bg-purple-400/20'
+                }`}
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 15}s`,
+                  animationDuration: `${12 + Math.random() * 8}s`
+                }}
+              />
+            ))}
+          </div>
+          
+          {/* Geometric shapes */}
+          <div className="absolute inset-0">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={`shape-${i}`}
+                className="absolute border border-cyan-400/10 animate-drift"
+                style={{
+                  width: `${20 + Math.random() * 40}px`,
+                  height: `${20 + Math.random() * 40}px`,
+                  left: `${Math.random() * 90}%`,
+                  top: `${Math.random() * 90}%`,
+                  animationDelay: `${Math.random() * 20}s`,
+                  animationDuration: `${20 + Math.random() * 15}s`,
+                  borderRadius: i % 2 === 0 ? '50%' : '0%',
+                  transform: `rotate(${Math.random() * 360}deg)`
+                }}
+              />
+            ))}
+          </div>
+          
+          {/* Grid pattern */}
+          <div 
+            className="absolute inset-0 opacity-5"
+            style={{
+              backgroundImage: `
+                linear-gradient(cyan 1px, transparent 1px),
+                linear-gradient(90deg, cyan 1px, transparent 1px)
+              `,
+              backgroundSize: '50px 50px',
+              animation: 'grid-move 20s linear infinite'
+            }}
+          />
+          
+          {/* Scan lines */}
+          <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/8 to-transparent h-3 animate-scan"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-transparent w-2 animate-scan delay-3000" style={{ animationDirection: 'reverse' }}></div>
+          </div>
+          
+          {/* Neural network connections */}
+          <div className="absolute inset-0 overflow-hidden">
+            <svg className="absolute inset-0 w-full h-full opacity-10">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <g key={`network-${i}`}>
+                  <line 
+                    x1={`${10 + i * 20}%`} 
+                    y1={`${20 + i * 15}%`} 
+                    x2={`${60 + i * 10}%`} 
+                    y2={`${70 - i * 10}%`} 
+                    stroke="url(#gradient1)" 
+                    strokeWidth="1"
+                    className="animate-pulse"
+                    style={{ animationDelay: `${i * 2}s` }}
+                  />
+                  <circle 
+                    cx={`${10 + i * 20}%`} 
+                    cy={`${20 + i * 15}%`} 
+                    r="2" 
+                    fill="cyan" 
+                    className="animate-pulse"
+                    style={{ animationDelay: `${i * 2}s` }}
+                  />
+                  <circle 
+                    cx={`${60 + i * 10}%`} 
+                    cy={`${70 - i * 10}%`} 
+                    r="2" 
+                    fill="blue" 
+                    className="animate-pulse"
+                    style={{ animationDelay: `${i * 2 + 1}s` }}
+                  />
+                </g>
+              ))}
+              <defs>
+                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="cyan" stopOpacity="0.3"/>
+                  <stop offset="50%" stopColor="blue" stopOpacity="0.6"/>
+                  <stop offset="100%" stopColor="purple" stopOpacity="0.3"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        
         {/* Header */}
         <header className="absolute top-0 left-0 right-0 z-40 bg-black/10 backdrop-blur-md border-b border-white/5">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
