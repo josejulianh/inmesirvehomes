@@ -1,15 +1,14 @@
-# InmoVR - 3D Property Visualization Platform
+# InmoVR - VR Video Real Estate Catalog
 
 ## Overview
-InmoVR is a modern real estate visualization platform that combines traditional web technologies with 3D graphics and virtual reality capabilities. The application allows users to browse property catalogs, view detailed 3D models of properties, and explore them in virtual reality environments. Built with React, Three.js, and Express, it provides an immersive experience for property exploration.
+InmoVR is a modern real estate catalog platform focused on VR video experiences. The application allows users to browse property catalogs and view immersive 360° VR videos of properties. Built with React and Express, it provides a streamlined video-based virtual tour experience for real estate exploration, designed for both desktop and VR headset viewing.
 
 ## System Architecture
 
 ### Frontend Architecture
 - **Framework**: React 18 with TypeScript
-- **3D Graphics**: React Three Fiber (@react-three/fiber) with Three.js
-- **3D Utilities**: @react-three/drei for common 3D components and helpers
-- **Post-processing**: @react-three/postprocessing for visual effects
+- **Video Player**: Native HTML5 video with VR support
+- **VR Integration**: WebXR API for immersive viewing
 - **State Management**: Zustand for lightweight state management
 - **UI Components**: Radix UI primitives with custom styling
 - **Styling**: Tailwind CSS for utility-first styling
@@ -24,12 +23,12 @@ InmoVR is a modern real estate visualization platform that combines traditional 
 - **Session Management**: Express sessions with PostgreSQL store
 - **Development**: tsx for TypeScript execution in development
 
-### 3D and VR Features
-- **3D Models**: Custom apartment and house models with procedural generation
-- **Textures**: Support for various texture formats
-- **VR Support**: WebXR integration for immersive experiences
-- **GLSL Shaders**: Custom shader support via vite-plugin-glsl
-- **Audio**: Spatial audio system for immersive experiences
+### VR Video Features
+- **360° Videos**: Support for immersive VR video content
+- **VR Headset Support**: WebXR integration for VR device compatibility
+- **Video Controls**: Custom video player with VR-specific controls
+- **Property Thumbnails**: Image previews for catalog browsing
+- **Agent Contact**: Integrated contact information for property agents
 
 ## Key Components
 
@@ -38,11 +37,11 @@ InmoVR is a modern real estate visualization platform that combines traditional 
 - **useAudio**: Controls audio system with mute functionality
 - **useGame**: Handles game-like interactions and phases
 
-### 3D Components
-- **Property3DViewer**: Main 3D scene renderer
-- **Apartment/House Models**: Procedurally generated property models
-- **Room Components**: Individual room rendering with furniture
-- **VR Controls**: WebXR session management
+### Video Components
+- **VRVideoViewer**: Main VR video player modal
+- **PropertyCatalog**: Grid-based property browsing with search and filters
+- **PropertyCard**: Individual property preview cards with thumbnails
+- **VR Controls**: WebXR session management for immersive viewing
 
 ### UI Components
 - **PropertyCatalog**: Grid-based property browsing with search and filters

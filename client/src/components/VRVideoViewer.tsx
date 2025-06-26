@@ -2,7 +2,6 @@ import { useRef, useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { toast } from "sonner";
 import type { Property } from "../lib/properties-data";
 
 interface VRVideoViewerProps {
@@ -40,7 +39,7 @@ export default function VRVideoViewer({ property, onClose }: VRVideoViewerProps)
 
   const handleVRToggle = async () => {
     if (!isVRSupported) {
-      toast.error("VR no está disponible en este dispositivo");
+      alert("VR no está disponible en este dispositivo");
       return;
     }
 
@@ -50,17 +49,17 @@ export default function VRVideoViewer({ property, onClose }: VRVideoViewerProps)
         const session = await navigator.xr?.requestSession('immersive-vr');
         if (session) {
           setIsVRActive(true);
-          toast.success("Modo VR activado");
+          alert("Modo VR activado");
           
           session.addEventListener('end', () => {
             setIsVRActive(false);
-            toast.info("Sesión VR finalizada");
+            alert("Sesión VR finalizada");
           });
         }
       }
     } catch (error) {
       console.error('Error toggling VR:', error);
-      toast.error("Error al activar VR");
+      alert("Error al activar VR");
     }
   };
 

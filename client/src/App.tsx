@@ -2,7 +2,6 @@ import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PropertyCatalog from "./components/PropertyCatalog";
 import VRVideoViewer from "./components/VRVideoViewer";
-import { Toaster } from "./components/ui/sonner";
 import { useProperty } from "./lib/stores/useProperty";
 import { useAudio } from "./lib/stores/useAudio";
 import "@fontsource/inter";
