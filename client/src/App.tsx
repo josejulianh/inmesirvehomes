@@ -40,20 +40,21 @@ function App() {
           
           {/* Enhanced floating particles */}
           <div className="absolute inset-0">
-            {Array.from({ length: 50 }).map((_, i) => (
+            {Array.from({ length: 60 }).map((_, i) => (
               <div
                 key={i}
-                className={`absolute rounded-full ${
-                  i % 4 === 0 ? 'w-2 h-2 bg-cyan-400/60 animate-float shadow-lg shadow-cyan-400/40' : 
-                  i % 4 === 1 ? 'w-1 h-1 bg-blue-400/50 animate-wave shadow-md shadow-blue-400/30' : 
-                  i % 4 === 2 ? 'w-3 h-3 bg-purple-400/40 animate-drift shadow-xl shadow-purple-400/50' :
-                  'w-1.5 h-1.5 bg-emerald-400/45 animate-matrix-rain shadow-lg shadow-emerald-400/40'
-                }`}
+                className={`absolute ${
+                  i % 5 === 0 ? 'w-3 h-3 bg-cyan-400/70 rounded-full animate-float shadow-2xl shadow-cyan-400/60' : 
+                  i % 5 === 1 ? 'w-2 h-2 bg-blue-400/60 rounded-full animate-wave shadow-xl shadow-blue-400/50' : 
+                  i % 5 === 2 ? 'w-4 h-4 bg-purple-400/50 rounded-full animate-drift shadow-2xl shadow-purple-400/70' :
+                  i % 5 === 3 ? 'w-1 h-1 bg-emerald-400/55 rounded-full animate-matrix-rain shadow-lg shadow-emerald-400/50' :
+                  'w-2 h-2 bg-pink-400/45 animate-sparkle shadow-xl shadow-pink-400/60'
+                } ${i % 5 === 4 ? 'rounded-none transform rotate-45' : 'rounded-full'}`}
                 style={{
                   left: `${Math.random() * 100}%`,
                   top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 20}s`,
-                  animationDuration: `${8 + Math.random() * 12}s`
+                  animationDelay: `${Math.random() * 25}s`,
+                  animationDuration: `${6 + Math.random() * 14}s`
                 }}
               />
             ))}
