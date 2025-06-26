@@ -6,6 +6,7 @@ import VRModelViewer from "./components/VRModelViewer";
 import { useProperty } from "./lib/stores/useProperty";
 import { useAudio } from "./lib/stores/useAudio";
 import VirtualAssistant from "./components/VirtualAssistant";
+import FloatingAssistantButton from "./components/FloatingAssistantButton";
 import "@fontsource/inter";
 import "./index.css";
 
@@ -21,6 +22,7 @@ const queryClient = new QueryClient({
 function App() {
   const { selectedProperty, setSelectedProperty } = useProperty();
   const { toggleMute, isMuted } = useAudio();
+  const [showAssistant, setShowAssistant] = useState(false);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -192,6 +194,12 @@ function App() {
             
             <div className="flex items-center space-x-4">
               <button
+                onClick={() => setShowAssistant(true)}
+                className="px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 hover:text-white rounded-xl transition-all duration-300 text-sm border border-blue-500/30 hover:border-blue-400/50 backdrop-blur-sm"
+              >
+                💬 Asistente
+              </button>
+              <button
                 onClick={toggleMute}
                 className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all duration-300 text-sm border border-white/10 hover:border-white/20 backdrop-blur-sm"
               >
@@ -282,6 +290,12 @@ function App() {
             </p>
           </div>
         )}
+
+        {/* Virtual Assistant */}
+        <VirtualAssistant 
+          isVisible={showAssistant} 
+          onClose={() => setShowAssistant(false)} 
+        />
       </div>
     </QueryClientProvider>
   );
