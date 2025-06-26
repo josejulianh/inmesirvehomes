@@ -9,7 +9,8 @@ export interface Property {
   area: number; // square meters
   features: string[];
   description: string;
-  vrVideo: string; // URL del video VR
+  vrVideo: string; // URL del video VR (MP4, WebM, o GLB)
+  vrVideoType: "video" | "model"; // Tipo de contenido VR
   thumbnailImage: string; // URL de la imagen de vista previa
   agent: {
     name: string;
@@ -30,7 +31,8 @@ export const properties: Property[] = [
     area: 85,
     features: ["Balcón", "Cocina equipada", "Aire acondicionado", "Parking", "Ascensor"],
     description: "Precioso apartamento en el corazón de Madrid con todas las comodidades.",
-    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_1mb.mp4",
+    vrVideo: "/models/apartment1.glb",
+    vrVideoType: "model",
     thumbnailImage: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=250&fit=crop",
     agent: {
       name: "María González",
@@ -49,7 +51,8 @@ export const properties: Property[] = [
     area: 160,
     features: ["Jardín privado", "Garaje", "Terraza", "Chimenea", "Piscina"],
     description: "Amplia casa familiar con jardín privado y piscina en zona residencial.",
-    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_2mb.mp4",
+    vrVideo: "/models/house1.glb",
+    vrVideoType: "model",
     thumbnailImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop",
     agent: {
       name: "Carlos Martínez",
@@ -68,7 +71,8 @@ export const properties: Property[] = [
     area: 120,
     features: ["Terraza 40m²", "Vistas panorámicas", "Reforma integral", "Parking doble"],
     description: "Exclusivo ático con terraza panorámica y vistas espectaculares de la ciudad.",
-    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_5mb.mp4",
+    vrVideo: "/models/apartment2.glb",
+    vrVideoType: "model",
     thumbnailImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop",
     agent: {
       name: "Ana López",
@@ -87,7 +91,8 @@ export const properties: Property[] = [
     area: 220,
     features: ["Parcela 500m²", "Piscina", "Barbacoa", "Bodega", "Gym privado"],
     description: "Moderna casa de campo con amplios espacios y zonas de ocio.",
-    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_1mb.mp4",
+    vrVideo: "/models/house2.glb",
+    vrVideoType: "model",
     thumbnailImage: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=250&fit=crop",
     agent: {
       name: "Roberto Silva",
@@ -106,7 +111,8 @@ export const properties: Property[] = [
     area: 45,
     features: ["Recién renovado", "Luminoso", "Cocina americana", "Internet fibra"],
     description: "Acogedor estudio completamente renovado en el vibrante barrio de Malasaña.",
-    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_2mb.mp4",
+    vrVideo: "/models/apartment3.glb",
+    vrVideoType: "model",
     thumbnailImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=250&fit=crop",
     agent: {
       name: "Elena Ruiz",
@@ -125,7 +131,8 @@ export const properties: Property[] = [
     area: 300,
     features: ["Parcela 800m²", "Piscina climatizada", "Spa", "Gimnasio", "Wine cellar"],
     description: "Lujoso chalet unifamiliar con todas las comodidades y acabados premium.",
-    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_5mb.mp4",
+    vrVideo: "/models/house3.glb",
+    vrVideoType: "model",
     thumbnailImage: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&h=250&fit=crop",
     agent: {
       name: "David Fernández",
