@@ -1,12 +1,8 @@
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Environment, PerspectiveCamera } from "@react-three/drei";
 import PropertyCatalog from "./components/PropertyCatalog";
-import Property3DViewer from "./components/Property3DViewer";
-import VRControls from "./components/VRControls";
-import NavigationControls from "./components/NavigationControls";
-import { LoadingSpinner } from "./components/ui/loading-spinner";
+import VRVideoViewer from "./components/VRVideoViewer";
+import { Toaster } from "./components/ui/sonner";
 import { useProperty } from "./lib/stores/useProperty";
 import { useAudio } from "./lib/stores/useAudio";
 import "@fontsource/inter";
@@ -22,32 +18,25 @@ const queryClient = new QueryClient({
 });
 
 function App() {
-  const { selectedProperty, viewMode } = useProperty();
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Initialize audio
+  const { selectedProperty, setSelectedProperty } = useProperty();
   const { toggleMute, isMuted } = useAudio();
-
-  const handleSceneReady = () => {
-    setIsLoading(false);
-  };
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="w-full h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-800 relative overflow-hidden">
         
         {/* Header */}
-        <header className="absolute top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-sm border-b border-white/10">
+        <header className="absolute top-0 left-0 right-0 z-40 bg-black/20 backdrop-blur-sm border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-r from-red-500 to-pink-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">VR</span>
               </div>
               <h1 className="text-white font-bold text-xl">InmoVR</h1>
+              <span className="text-white/70 text-sm hidden md:block">Catálogo de Videos VR</span>
             </div>
             
             <div className="flex items-center space-x-4">
-              <VRControls />
               <button
                 onClick={toggleMute}
                 className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors text-sm"
@@ -61,95 +50,46 @@ function App() {
         {/* Main Content */}
         <div className="flex h-full pt-16">
           
-          {/* Sidebar - Property Catalog */}
+          {/* Property Catalog */}
           {!selectedProperty && (
-            <div className="w-80 bg-black/30 backdrop-blur-sm border-r border-white/10 overflow-y-auto">
+            <div className="w-full lg:w-80 bg-black/30 backdrop-blur-sm border-r border-white/10 overflow-y-auto">
               <PropertyCatalog />
             </div>
           )}
 
-          {/* 3D Viewer */}
-          <div className="flex-1 relative">
-            {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center z-10 bg-black/50">
-                <LoadingSpinner />
+          {/* Welcome Area for larger screens when no catalog */}
+          {!selectedProperty && (
+            <div className="hidden lg:flex flex-1 items-center justify-center">
+              <div className="text-center text-white space-y-4 max-w-md">
+                <div className="w-24 h-24 bg-gradient-to-r from-red-500 to-pink-600 rounded-full mx-auto flex items-center justify-center mb-6">
+                  <span className="text-3xl">🏠</span>
+                </div>
+                <h2 className="text-2xl font-bold">Bienvenido a InmoVR</h2>
+                <p className="text-white/80 leading-relaxed">
+                  Explora propiedades inmobiliarias a través de videos VR inmersivos. 
+                  Selecciona una propiedad del catálogo para comenzar tu recorrido virtual.
+                </p>
+                <div className="bg-white/10 rounded-lg p-4 text-sm text-white/70">
+                  <p><strong>💡 Consejo:</strong> Para la mejor experiencia, usa auriculares VR compatibles con WebXR</p>
+                </div>
               </div>
-            )}
-            
-            <Canvas
-              shadows
-              camera={{ position: [0, 2, 5], fov: 60 }}
-              gl={{ 
-                antialias: true, 
-                powerPreference: "high-performance",
-                alpha: false 
-              }}
-              onCreated={handleSceneReady}
-              style={{ touchAction: 'none' }}
-            >
-              <color attach="background" args={["#0f0f23"]} />
-              
-              {/* Lighting */}
-              <ambientLight intensity={0.4} />
-              <directionalLight
-                position={[10, 10, 5]}
-                intensity={1}
-                castShadow
-                shadow-mapSize-width={2048}
-                shadow-mapSize-height={2048}
-                shadow-camera-far={50}
-                shadow-camera-left={-10}
-                shadow-camera-right={10}
-                shadow-camera-top={10}
-                shadow-camera-bottom={-10}
-              />
-              <pointLight position={[-10, -10, -10]} intensity={0.3} />
-
-              {/* Environment */}
-              <Environment preset="city" />
-
-              {/* Camera Controls */}
-              <OrbitControls
-                enablePan={true}
-                enableZoom={true}
-                enableRotate={true}
-                minDistance={2}
-                maxDistance={20}
-                maxPolarAngle={Math.PI / 2.1}
-                target={[0, 0, 0]}
-              />
-
-              <Suspense fallback={null}>
-                {selectedProperty ? (
-                  <Property3DViewer property={selectedProperty} />
-                ) : (
-                  // Default scene when no property is selected
-                  <group>
-                    <mesh position={[0, -0.5, 0]} receiveShadow>
-                      <planeGeometry args={[20, 20]} />
-                      <meshStandardMaterial color="#1a1a2e" />
-                    </mesh>
-                    
-                    {/* Welcome text */}
-                    <mesh position={[0, 2, 0]}>
-                      <boxGeometry args={[0.1, 0.1, 0.1]} />
-                      <meshStandardMaterial color="#4f46e5" />
-                    </mesh>
-                  </group>
-                )}
-              </Suspense>
-            </Canvas>
-
-            {/* Navigation Controls Overlay */}
-            {selectedProperty && <NavigationControls />}
-          </div>
+            </div>
+          )}
         </div>
 
-        {/* Footer Info */}
+        {/* VR Video Viewer Modal */}
+        {selectedProperty && (
+          <VRVideoViewer 
+            property={selectedProperty} 
+            onClose={() => setSelectedProperty(null)}
+          />
+        )}
+
+        {/* Footer Info for mobile */}
         {!selectedProperty && (
-          <div className="absolute bottom-4 left-4 right-4 text-center">
+          <div className="absolute bottom-4 left-4 right-4 text-center lg:hidden">
             <p className="text-white/70 text-sm">
-              Selecciona una propiedad del catálogo para comenzar tu recorrido virtual en 3D
+              Selecciona una propiedad para ver su video VR
             </p>
           </div>
         )}

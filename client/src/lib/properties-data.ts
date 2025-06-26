@@ -9,10 +9,12 @@ export interface Property {
   area: number; // square meters
   features: string[];
   description: string;
-  coordinates: {
-    x: number;
-    y: number;
-    z: number;
+  vrVideo: string; // URL del video VR
+  thumbnailImage: string; // URL de la imagen de vista previa
+  agent: {
+    name: string;
+    phone: string;
+    email: string;
   };
 }
 
@@ -28,7 +30,13 @@ export const properties: Property[] = [
     area: 85,
     features: ["Balcón", "Cocina equipada", "Aire acondicionado", "Parking", "Ascensor"],
     description: "Precioso apartamento en el corazón de Madrid con todas las comodidades.",
-    coordinates: { x: 0, y: 0, z: 0 }
+    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_1mb.mp4",
+    thumbnailImage: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=250&fit=crop",
+    agent: {
+      name: "María González",
+      phone: "+34 600 123 456",
+      email: "maria@inmovr.com"
+    }
   },
   {
     id: "2", 
@@ -41,7 +49,13 @@ export const properties: Property[] = [
     area: 160,
     features: ["Jardín privado", "Garaje", "Terraza", "Chimenea", "Piscina"],
     description: "Amplia casa familiar con jardín privado y piscina en zona residencial.",
-    coordinates: { x: 5, y: 0, z: 0 }
+    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_2mb.mp4",
+    thumbnailImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop",
+    agent: {
+      name: "Carlos Martínez",
+      phone: "+34 600 234 567",
+      email: "carlos@inmovr.com"
+    }
   },
   {
     id: "3",
@@ -54,7 +68,13 @@ export const properties: Property[] = [
     area: 120,
     features: ["Terraza 40m²", "Vistas panorámicas", "Reforma integral", "Parking doble"],
     description: "Exclusivo ático con terraza panorámica y vistas espectaculares de la ciudad.",
-    coordinates: { x: -3, y: 2, z: 2 }
+    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_5mb.mp4",
+    thumbnailImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop",
+    agent: {
+      name: "Ana López",
+      phone: "+34 600 345 678",
+      email: "ana@inmovr.com"
+    }
   },
   {
     id: "4",
@@ -67,7 +87,13 @@ export const properties: Property[] = [
     area: 220,
     features: ["Parcela 500m²", "Piscina", "Barbacoa", "Bodega", "Gym privado"],
     description: "Moderna casa de campo con amplios espacios y zonas de ocio.",
-    coordinates: { x: 3, y: 0, z: -4 }
+    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_1mb.mp4",
+    thumbnailImage: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&h=250&fit=crop",
+    agent: {
+      name: "Roberto Silva",
+      phone: "+34 600 456 789",
+      email: "roberto@inmovr.com"
+    }
   },
   {
     id: "5",
@@ -80,7 +106,13 @@ export const properties: Property[] = [
     area: 45,
     features: ["Recién renovado", "Luminoso", "Cocina americana", "Internet fibra"],
     description: "Acogedor estudio completamente renovado en el vibrante barrio de Malasaña.",
-    coordinates: { x: -2, y: 0, z: 3 }
+    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_2mb.mp4",
+    thumbnailImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=250&fit=crop",
+    agent: {
+      name: "Elena Ruiz",
+      phone: "+34 600 567 890",
+      email: "elena@inmovr.com"
+    }
   },
   {
     id: "6",
@@ -93,6 +125,12 @@ export const properties: Property[] = [
     area: 300,
     features: ["Parcela 800m²", "Piscina climatizada", "Spa", "Gimnasio", "Wine cellar"],
     description: "Lujoso chalet unifamiliar con todas las comodidades y acabados premium.",
-    coordinates: { x: 6, y: 0, z: -2 }
+    vrVideo: "https://sample-videos.com/zip/10/mp4/360/SampleVideo_1280x720_5mb.mp4",
+    thumbnailImage: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&h=250&fit=crop",
+    agent: {
+      name: "David Fernández",
+      phone: "+34 600 678 901",
+      email: "david@inmovr.com"
+    }
   }
 ];

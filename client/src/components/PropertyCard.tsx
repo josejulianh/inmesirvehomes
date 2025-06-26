@@ -26,11 +26,30 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
     >
       <Card className="bg-white/10 hover:bg-white/20 border-white/20 hover:border-white/40 transition-all duration-300 cursor-pointer backdrop-blur-sm">
         <CardContent className="p-4" onClick={onClick}>
-          {/* Property Image Placeholder */}
-          <div className="w-full h-32 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg mb-3 flex items-center justify-center">
-            <span className="text-white text-2xl">
-              {property.type === 'apartment' ? '🏢' : '🏠'}
-            </span>
+          {/* Property Image */}
+          <div className="w-full h-32 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg mb-3 overflow-hidden relative">
+            <img 
+              src={property.thumbnailImage} 
+              alt={property.title}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                const img = e.currentTarget as HTMLImageElement;
+                const fallback = img.nextElementSibling as HTMLElement;
+                img.style.display = 'none';
+                if (fallback) fallback.style.display = 'flex';
+              }}
+            />
+            <div className="w-full h-full absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 items-center justify-center hidden">
+              <span className="text-white text-2xl">
+                {property.type === 'apartment' ? '🏢' : '🏠'}
+              </span>
+            </div>
+            {/* VR Badge */}
+            <div className="absolute top-2 right-2">
+              <span className="bg-red-600 text-white text-xs px-2 py-1 rounded-full font-bold">
+                VR 360°
+              </span>
+            </div>
           </div>
           
           {/* Property Info */}
@@ -83,10 +102,10 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
           </div>
           
           <Button 
-            className="w-full mt-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white border-0"
+            className="w-full mt-3 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white border-0"
             size="sm"
           >
-            Ver en 3D
+            📹 Ver Video VR
           </Button>
         </CardContent>
       </Card>
