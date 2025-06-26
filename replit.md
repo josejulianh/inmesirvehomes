@@ -33,9 +33,8 @@ InmoVR is a modern real estate catalog platform focused on VR video experiences.
 ## Key Components
 
 ### State Management Stores
-- **useProperty**: Manages selected property and view modes (catalog/3d/vr)
+- **useProperty**: Manages selected property and view modes (catalog/video)
 - **useAudio**: Controls audio system with mute functionality
-- **useGame**: Handles game-like interactions and phases
 
 ### Video Components
 - **VRVideoViewer**: Main VR video player modal
@@ -52,17 +51,18 @@ InmoVR is a modern real estate catalog platform focused on VR video experiences.
 ## Data Flow
 
 1. **Property Selection**: User browses catalog and selects a property
-2. **3D Rendering**: Property data drives procedural 3D model generation
-3. **Interaction**: User can navigate 3D scene with mouse/touch controls
-4. **VR Mode**: Optional WebXR session for immersive viewing
-5. **State Persistence**: View preferences maintained across sessions
+2. **Video Loading**: VR video modal opens with property video content
+3. **Video Playback**: User controls video playback and can enter VR mode
+4. **Agent Contact**: Direct contact options available for interested users
+5. **State Management**: Selected property state managed via Zustand
 
 ### Property Data Structure
 Properties contain metadata including:
 - Basic info (title, location, price, type)
 - Physical attributes (bedrooms, bathrooms, area)
-- 3D coordinates for positioning
+- VR video URL and thumbnail image
 - Feature lists and descriptions
+- Agent contact information (name, phone, email)
 
 ## External Dependencies
 
@@ -104,7 +104,16 @@ The application uses Drizzle ORM configured for PostgreSQL, with plans to add da
 
 Preferred communication style: Simple, everyday language.
 
-## Changelog
+## Recent Changes
 
-Changelog:
-- June 26, 2025. Initial setup
+### December 26, 2024 - Architecture Transformation
+- **Major Change**: Converted from 3D property visualization to VR video catalog
+- **Removed**: Three.js, React Three Fiber, 3D models, and related 3D components
+- **Added**: VRVideoViewer component for 360° video playback
+- **Updated**: Property data structure to include vrVideo URLs and thumbnailImage
+- **Enhanced**: PropertyCard with video thumbnails and VR badges
+- **Modified**: App.tsx to use modal-based video viewing instead of 3D scene
+- **Focus**: Streamlined user experience for VR video property tours
+
+### June 26, 2025 - Initial Setup
+- Project foundation established with React, TypeScript, and Express
