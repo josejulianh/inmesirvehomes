@@ -102,15 +102,29 @@ function App() {
           
           {/* Matrix rain effect */}
           <div className="absolute inset-0">
-            {Array.from({ length: 20 }).map((_, i) => (
+            {Array.from({ length: 25 }).map((_, i) => (
               <div
                 key={`matrix-${i}`}
-                className="absolute w-px bg-gradient-to-b from-transparent via-green-400/40 to-transparent animate-matrix-rain"
+                className="absolute w-px bg-gradient-to-b from-transparent via-green-400/50 to-transparent animate-matrix-rain"
                 style={{
-                  height: `${100 + Math.random() * 200}px`,
+                  height: `${100 + Math.random() * 300}px`,
                   left: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 8}s`,
-                  animationDuration: `${3 + Math.random() * 2}s`
+                  animationDelay: `${Math.random() * 10}s`,
+                  animationDuration: `${2.5 + Math.random() * 2}s`
+                }}
+              />
+            ))}
+          </div>
+          
+          {/* Data streams */}
+          <div className="absolute inset-0">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={`data-${i}`}
+                className="absolute w-0.5 h-2 bg-gradient-to-b from-cyan-400/80 to-blue-500/60 animate-data-stream"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 6}s`,
                 }}
               />
             ))}
@@ -200,6 +214,30 @@ function App() {
           </div>
         </div>
         
+        {/* Lightning effects */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={`lightning-${i}`}
+              className="absolute w-0.5 bg-gradient-to-b from-transparent via-cyan-300/90 to-transparent animate-lightning opacity-0 shadow-2xl shadow-cyan-300/80"
+              style={{
+                height: `${200 + Math.random() * 400}px`,
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 60}%`,
+                animationDelay: `${5 + Math.random() * 20}s`,
+                animationDuration: `0.2s`,
+                transform: `rotate(${-30 + Math.random() * 60}deg)`
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Holographic grid overlay */}
+        <div className="absolute inset-0 opacity-15 pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent animate-hologram"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-400/20 to-transparent animate-hologram delay-2000"></div>
+        </div>
+        
         {/* Header */}
         <header className="absolute top-0 left-0 right-0 z-40 bg-black/10 backdrop-blur-md border-b border-white/5">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -243,40 +281,61 @@ function App() {
           {/* Welcome Area for larger screens when no catalog */}
           {!selectedProperty && (
             <div className="hidden lg:flex flex-1 items-center justify-center relative">
-              {/* Animated background elements */}
+              {/* Floating holographic text */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                {['FUTURO', 'VR', 'ELITE', 'NEX', 'INMOBILIARIO', 'TECH'].map((text, i) => (
+                  <div
+                    key={`holo-text-${i}`}
+                    className="absolute text-4xl font-bold text-cyan-400/8 animate-drift"
+                    style={{
+                      left: `${5 + Math.random() * 90}%`,
+                      top: `${5 + Math.random() * 90}%`,
+                      animationDelay: `${i * 2}s`,
+                      animationDuration: `${15 + Math.random() * 10}s`,
+                      transform: `rotate(${-20 + Math.random() * 40}deg)`
+                    }}
+                  >
+                    {text}
+                  </div>
+                ))}
+              </div>
+
+              {/* Enhanced animated background elements */}
               <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute bottom-1/3 right-1/4 w-48 h-48 bg-blue-500/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
+                <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-gradient-to-r from-cyan-500/10 to-blue-600/8 rounded-full blur-3xl animate-pulse-glow shadow-2xl shadow-cyan-500/30"></div>
+                <div className="absolute bottom-1/3 right-1/4 w-64 h-64 bg-gradient-to-r from-blue-500/8 to-purple-600/10 rounded-full blur-3xl animate-pulse-glow delay-1000 shadow-2xl shadow-blue-500/25"></div>
+                <div className="absolute top-1/2 left-1/2 w-48 h-48 bg-gradient-to-r from-purple-500/6 to-pink-600/8 rounded-full blur-3xl animate-pulse-glow delay-2000 shadow-xl shadow-purple-500/20"></div>
               </div>
               
-              <div className="text-center text-white space-y-6 max-w-lg relative z-10">
-                <div className="w-28 h-28 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-3xl mx-auto flex items-center justify-center mb-8 shadow-2xl transform hover:scale-105 transition-transform duration-500">
-                  <span className="text-4xl font-bold text-white">N</span>
+              <div className="text-center text-white space-y-8 max-w-2xl relative z-10">
+                <div className="w-32 h-32 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 rounded-3xl mx-auto flex items-center justify-center mb-10 shadow-2xl shadow-cyan-500/50 transform hover:scale-110 transition-all duration-700 animate-pulse-glow">
+                  <span className="text-5xl font-bold text-white drop-shadow-lg">N</span>
                 </div>
-                <div className="space-y-3">
-                  <h2 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                <div className="space-y-4">
+                  <h2 className="text-6xl font-bold tracking-tight bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 bg-clip-text text-transparent animate-pulse drop-shadow-2xl">
                     Bienvenido a NeX Home
                   </h2>
-                  <p className="text-cyan-400 text-lg font-medium">by Grupo Elite Ware</p>
+                  <p className="text-cyan-300 text-2xl font-medium bg-gradient-to-r from-cyan-200 to-blue-300 bg-clip-text text-transparent drop-shadow-lg">by Grupo Elite Ware</p>
+                  <div className="w-48 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 mx-auto rounded-full animate-pulse-glow shadow-xl shadow-cyan-400/60"></div>
                 </div>
-                <p className="text-white/70 leading-relaxed text-lg font-light">
+                <p className="text-white/80 leading-relaxed text-xl font-light max-w-3xl">
                   La nueva generación de búsqueda inmobiliaria con experiencias VR inmersivas. 
                   Explora propiedades de forma revolucionaria con nuestra tecnología de vanguardia.
                 </p>
-                <div className="grid grid-cols-2 gap-4 mt-8">
-                  <div className="bg-white/5 rounded-2xl p-4 border border-white/10 backdrop-blur-sm">
-                    <div className="text-cyan-400 text-2xl mb-2">🥽</div>
-                    <h3 className="text-white font-semibold text-sm">VR Inmersivo</h3>
-                    <p className="text-white/60 text-xs">Experiencias 360°</p>
+                <div className="grid grid-cols-2 gap-6 mt-12">
+                  <div className="bg-gradient-to-r from-white/8 to-white/12 rounded-3xl p-6 border border-cyan-400/20 backdrop-blur-md shadow-2xl shadow-cyan-400/20 hover:scale-105 transition-all duration-300">
+                    <div className="text-cyan-400 text-4xl mb-4 animate-pulse">🥽</div>
+                    <h3 className="text-white font-bold text-lg mb-2">VR Inmersivo</h3>
+                    <p className="text-white/70 text-sm">Experiencias 360° ultra-realistas</p>
                   </div>
-                  <div className="bg-white/5 rounded-2xl p-4 border border-white/10 backdrop-blur-sm">
-                    <div className="text-blue-400 text-2xl mb-2">🏠</div>
-                    <h3 className="text-white font-semibold text-sm">Modelos 3D</h3>
-                    <p className="text-white/60 text-xs">Calidad premium</p>
+                  <div className="bg-gradient-to-r from-white/8 to-white/12 rounded-3xl p-6 border border-blue-400/20 backdrop-blur-md shadow-2xl shadow-blue-400/20 hover:scale-105 transition-all duration-300">
+                    <div className="text-blue-400 text-4xl mb-4 animate-pulse delay-1000">🏠</div>
+                    <h3 className="text-white font-bold text-lg mb-2">Modelos 3D</h3>
+                    <p className="text-white/70 text-sm">Calidad premium cinematográfica</p>
                   </div>
                 </div>
-                <div className="bg-gradient-to-r from-white/5 to-white/10 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
-                  <p className="text-white/80 text-sm font-medium">💡 Usa auriculares VR para la experiencia completa</p>
+                <div className="bg-gradient-to-r from-cyan-400/10 via-blue-500/15 to-purple-600/10 rounded-3xl p-8 border border-cyan-400/30 backdrop-blur-md shadow-2xl shadow-cyan-400/30 mt-8 animate-quantum-pulse text-cyan-300">
+                  <p className="text-white/90 text-lg font-medium bg-gradient-to-r from-cyan-200 to-blue-200 bg-clip-text text-transparent">💡 Usa auriculares VR para la experiencia completa e inmersiva</p>
                 </div>
               </div>
             </div>

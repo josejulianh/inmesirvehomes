@@ -204,6 +204,72 @@
   animation: sparkle 2s ease-in-out infinite;
 }
 
+@keyframes lightning {
+  0%, 90%, 100% {
+    opacity: 0;
+  }
+  5%, 15% {
+    opacity: 1;
+  }
+}
+
+@keyframes hologram {
+  0%, 100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+.animate-lightning {
+  animation: lightning 0.2s ease-in-out;
+}
+
+.animate-hologram {
+  animation: hologram 8s ease-in-out infinite;
+}
+
+@keyframes data-stream {
+  0% {
+    transform: translateY(-100vh) scaleX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-80vh) scaleX(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(80vh) scaleX(1);
+  }
+  100% {
+    transform: translateY(100vh) scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes quantum-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px currentColor, inset 0 0 20px currentColor;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 40px currentColor, inset 0 0 40px currentColor, 0 0 60px currentColor;
+    transform: scale(1.05);
+  }
+}
+
+.animate-data-stream {
+  animation: data-stream 3s linear infinite;
+}
+
+.animate-quantum-pulse {
+  animation: quantum-pulse 3s ease-in-out infinite;
+}
+
 @layer base {
   * {
     @apply border-border;
