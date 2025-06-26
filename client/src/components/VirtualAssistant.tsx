@@ -7,10 +7,11 @@ interface VirtualAssistantProps {
 }
 
 const welcomeMessages = [
-  "¡Bienvenido a NeX Home! Soy Elena, tu asistente virtual.",
-  "Te ayudaré a explorar nuestras propiedades exclusivas con tecnología VR.",
-  "¿Listo para comenzar tu experiencia inmobiliaria del futuro?",
-  "Selecciona cualquier propiedad del catálogo para iniciar tu tour virtual."
+  "¡Bienvenido a NeX Home! Soy Elena, tu asistente virtual especializada en experiencias inmobiliarias.",
+  "Estoy aquí para guiarte a través de nuestras propiedades exclusivas con tecnología VR de última generación.",
+  "Nuestro catálogo incluye apartamentos y casas de lujo con tours virtuales inmersivos en 360°.",
+  "¿Te gustaría que te ayude a encontrar la propiedad perfecta o prefieres explorar por tu cuenta?",
+  "Puedes usar auriculares VR para una experiencia completamente inmersiva. ¡Comencemos!"
 ];
 
 const assistantFeatures = [
@@ -40,6 +41,7 @@ export default function VirtualAssistant({ isVisible, onClose }: VirtualAssistan
   const [currentMessage, setCurrentMessage] = useState(0);
   const [isTyping, setIsTyping] = useState(false);
   const [showFeatures, setShowFeatures] = useState(false);
+  const [showQuickActions, setShowQuickActions] = useState(false);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -52,7 +54,10 @@ export default function VirtualAssistant({ isVisible, onClose }: VirtualAssistan
           setIsTyping(false);
         }, 1000);
       } else {
-        setTimeout(() => setShowFeatures(true), 2000);
+        setTimeout(() => {
+          setShowFeatures(true);
+          setTimeout(() => setShowQuickActions(true), 1000);
+        }, 2000);
       }
     }, 3000);
 
@@ -210,13 +215,60 @@ export default function VirtualAssistant({ isVisible, onClose }: VirtualAssistan
               )}
             </AnimatePresence>
 
+            {/* Quick Actions */}
+            <AnimatePresence>
+              {showQuickActions && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="space-y-4"
+                >
+                  <h4 className="text-white font-semibold text-center">Acciones Rápidas</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="bg-green-600/20 hover:bg-green-600/30 border border-green-500/30 text-green-300 hover:text-white rounded-xl p-3 text-sm font-medium transition-all duration-300"
+                    >
+                      📍 Ver Ubicaciones
+                    </motion.button>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 text-purple-300 hover:text-white rounded-xl p-3 text-sm font-medium transition-all duration-300"
+                    >
+                      💰 Ver Precios
+                    </motion.button>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="bg-orange-600/20 hover:bg-orange-600/30 border border-orange-500/30 text-orange-300 hover:text-white rounded-xl p-3 text-sm font-medium transition-all duration-300"
+                    >
+                      🏡 Solo Casas
+                    </motion.button>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 hover:text-white rounded-xl p-3 text-sm font-medium transition-all duration-300"
+                    >
+                      🏢 Solo Apartamentos
+                    </motion.button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Action Buttons */}
             {showFeatures && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1 }}
-                className="flex space-x-3 pt-4"
+                transition={{ delay: 1.5 }}
+                className="flex space-x-3 pt-6"
               >
                 <motion.button
                   whileHover={{ scale: 1.02 }}
@@ -230,6 +282,7 @@ export default function VirtualAssistant({ isVisible, onClose }: VirtualAssistan
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
+                  onClick={onClose}
                   className="bg-slate-700/50 hover:bg-slate-600/50 text-slate-300 hover:text-white font-medium py-3 px-6 rounded-xl transition-all duration-300"
                 >
                   Más Tarde

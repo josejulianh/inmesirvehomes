@@ -296,6 +296,12 @@ function App() {
           isVisible={showAssistant} 
           onClose={() => setShowAssistant(false)} 
         />
+
+        {/* Floating Assistant Button */}
+        <FloatingAssistantButton 
+          onClick={() => setShowAssistant(true)}
+          isActive={showAssistant}
+        />
       </div>
     </QueryClientProvider>
   );
