@@ -29,41 +29,42 @@ export default function PropertyCatalog() {
   });
 
   return (
-    <div className="p-4 h-full flex flex-col">
+    <div className="p-6 h-full flex flex-col">
       {/* Header */}
-      <div className="mb-6">
-        <h2 className="text-white text-xl font-bold mb-4">Catálogo de Propiedades</h2>
+      <div className="mb-8">
+        <h2 className="text-white text-2xl font-bold mb-2 tracking-tight">Propiedades Premium</h2>
+        <p className="text-white/60 text-sm font-light">Experiencias VR de vanguardia</p>
         
         {/* Search */}
         <Input
-          placeholder="Buscar por nombre o ubicación..."
+          placeholder="Buscar propiedades..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="mb-3 bg-white/10 border-white/20 text-white placeholder:text-white/60"
+          className="mb-4 bg-white/5 border-white/10 text-white placeholder:text-white/50 rounded-xl backdrop-blur-sm focus:bg-white/10 transition-all duration-300"
         />
         
         {/* Filters */}
-        <div className="flex gap-2 mb-4">
+        <div className="flex gap-3 mb-6">
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="flex-1 bg-white/10 border-white/20 text-white">
+            <SelectTrigger className="flex-1 bg-white/5 border-white/10 text-white rounded-xl backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos los tipos</SelectItem>
-              <SelectItem value="apartment">Apartamento</SelectItem>
-              <SelectItem value="house">Casa</SelectItem>
+            <SelectContent className="bg-gray-900 border-white/20">
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="apartment">Apartamentos</SelectItem>
+              <SelectItem value="house">Casas</SelectItem>
             </SelectContent>
           </Select>
           
           <Select value={priceFilter} onValueChange={setPriceFilter}>
-            <SelectTrigger className="flex-1 bg-white/10 border-white/20 text-white">
+            <SelectTrigger className="flex-1 bg-white/5 border-white/10 text-white rounded-xl backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
               <SelectValue placeholder="Precio" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos los precios</SelectItem>
-              <SelectItem value="low">Menos de €200.000</SelectItem>
-              <SelectItem value="medium">€200.000 - €400.000</SelectItem>
-              <SelectItem value="high">Más de €400.000</SelectItem>
+            <SelectContent className="bg-gray-900 border-white/20">
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="low">&lt; €200K</SelectItem>
+              <SelectItem value="medium">€200K - €400K</SelectItem>
+              <SelectItem value="high">&gt; €400K</SelectItem>
             </SelectContent>
           </Select>
         </div>

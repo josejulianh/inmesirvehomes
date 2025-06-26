@@ -21,10 +21,11 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
 
   return (
     <motion.div
-      whileHover={{ scale: 1.02 }}
+      whileHover={{ scale: 1.02, y: -4 }}
       whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 300, damping: 30 }}
     >
-      <Card className="bg-white/10 hover:bg-white/20 border-white/20 hover:border-white/40 transition-all duration-300 cursor-pointer backdrop-blur-sm">
+      <Card className="bg-white/5 hover:bg-white/10 border-white/10 hover:border-cyan-400/30 transition-all duration-500 cursor-pointer backdrop-blur-lg rounded-2xl overflow-hidden group shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10">
         <CardContent className="p-4" onClick={onClick}>
           {/* Property Image */}
           <div className="w-full h-32 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg mb-3 overflow-hidden relative">
