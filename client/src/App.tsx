@@ -108,12 +108,19 @@ function App() {
           )}
         </div>
 
-        {/* VR Video Viewer Modal */}
+        {/* VR Content Viewer Modal */}
         {selectedProperty && (
-          <VRVideoViewer 
-            property={selectedProperty} 
-            onClose={() => setSelectedProperty(null)}
-          />
+          selectedProperty.vrVideoType === "video" ? (
+            <VRVideoViewer 
+              property={selectedProperty} 
+              onClose={() => setSelectedProperty(null)}
+            />
+          ) : (
+            <VRModelViewer 
+              property={selectedProperty} 
+              onClose={() => setSelectedProperty(null)}
+            />
+          )
         )}
 
         {/* Footer Info for mobile */}

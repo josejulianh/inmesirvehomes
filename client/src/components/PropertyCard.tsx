@@ -28,11 +28,11 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
       <Card className="bg-white/5 hover:bg-white/10 border-white/10 hover:border-cyan-400/30 transition-all duration-500 cursor-pointer backdrop-blur-lg rounded-2xl overflow-hidden group shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10">
         <CardContent className="p-4" onClick={onClick}>
           {/* Property Image */}
-          <div className="w-full h-32 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg mb-3 overflow-hidden relative">
+          <div className="w-full h-36 bg-gradient-to-br from-cyan-600 to-blue-600 rounded-xl mb-4 overflow-hidden relative group-hover:scale-105 transition-transform duration-500">
             <img 
               src={property.thumbnailImage} 
               alt={property.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-all duration-500 group-hover:brightness-110"
               onError={(e) => {
                 const img = e.currentTarget as HTMLImageElement;
                 const fallback = img.nextElementSibling as HTMLElement;
@@ -40,17 +40,19 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
                 if (fallback) fallback.style.display = 'flex';
               }}
             />
-            <div className="w-full h-full absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 items-center justify-center hidden">
-              <span className="text-white text-2xl">
+            <div className="w-full h-full absolute inset-0 bg-gradient-to-br from-cyan-600 to-blue-600 items-center justify-center hidden">
+              <span className="text-white text-3xl">
                 {property.type === 'apartment' ? '🏢' : '🏠'}
               </span>
             </div>
             {/* VR Badge */}
-            <div className="absolute top-2 right-2">
-              <span className="bg-red-600 text-white text-xs px-2 py-1 rounded-full font-bold">
+            <div className="absolute top-3 right-3">
+              <span className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs px-3 py-1.5 rounded-full font-bold shadow-lg backdrop-blur-sm border border-white/20">
                 VR 360°
               </span>
             </div>
+            {/* Overlay gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </div>
           
           {/* Property Info */}
@@ -103,10 +105,11 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
           </div>
           
           <Button 
-            className="w-full mt-3 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white border-0"
+            className="w-full mt-4 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white border-0 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 group-hover:scale-105"
             size="sm"
           >
-            📹 Ver Video VR
+            <span className="mr-2">🥽</span>
+            Experiencia VR
           </Button>
         </CardContent>
       </Card>
