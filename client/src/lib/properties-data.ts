@@ -139,5 +139,25 @@ export const properties: Property[] = [
       phone: "+34 600 678 901",
       email: "david@inmovr.com"
     }
+  },
+  {
+    id: "7",
+    title: "Loft Industrial Exclusivo",
+    location: "Chamberí, Madrid",
+    price: 420000,
+    type: "apartment",
+    bedrooms: 2,
+    bathrooms: 2,
+    area: 110,
+    features: ["Techos altos 4m", "Ladrillo visto", "Ventanales", "Domótica", "Terraza privada"],
+    description: "Espectacular loft de estilo industrial con techos altos y acabados de diseño en zona prime.",
+    vrVideo: "/models/apartment1.glb",
+    vrVideoType: "model",
+    thumbnailImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=250&fit=crop",
+    agent: {
+      name: "Laura Sánchez",
+      phone: "+34 600 789 012",
+      email: "laura@inmovr.com"
+    }
   }
 ];
