@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PropertyCatalog from "./components/PropertyCatalog";
 import VRVideoViewer from "./components/VRVideoViewer";
@@ -13,7 +13,7 @@ import "./index.css";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
+      staleTime: 1000 * 60 * 5,
       refetchOnWindowFocus: false,
     },
   },
@@ -23,244 +23,353 @@ function App() {
   const { selectedProperty, setSelectedProperty } = useProperty();
   const { toggleMute, isMuted } = useAudio();
   const [showAssistant, setShowAssistant] = useState(false);
+  const [showCatalog, setShowCatalog] = useState(false);
+
+  const particles = useMemo(() => 
+    Array.from({ length: 30 }).map((_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      delay: Math.random() * 15,
+      duration: 20 + Math.random() * 15,
+      size: 1 + Math.random() * 2
+    })), []
+  );
+
+  const floatingOrbs = useMemo(() => 
+    Array.from({ length: 5 }).map((_, i) => ({
+      id: i,
+      left: 10 + Math.random() * 80,
+      top: 10 + Math.random() * 80,
+      size: 150 + Math.random() * 200,
+      delay: Math.random() * 5
+    })), []
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="w-full h-screen bg-gradient-to-br from-slate-950 via-gray-950 to-zinc-950 relative overflow-hidden">
         
-        {/* Animated Background */}
+        {/* Elegant Animated Background */}
         <div className="absolute inset-0 overflow-hidden">
-          {/* Elegant subtle background elements */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-950/20 via-slate-900/10 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-950/30 via-slate-900/20 to-transparent"></div>
           
-          {/* Refined floating orbs - elegant and minimal */}
-          <div className="absolute top-1/4 left-1/6 w-80 h-80 bg-gradient-to-r from-blue-500/8 to-slate-400/6 rounded-full blur-3xl animate-pulse opacity-70"></div>
-          <div className="absolute top-3/4 right-1/4 w-64 h-64 bg-gradient-to-r from-slate-400/6 to-blue-600/8 rounded-full blur-3xl animate-pulse delay-2000 opacity-60"></div>
-          <div className="absolute top-1/2 left-3/4 w-48 h-48 bg-gradient-to-r from-gray-400/5 to-slate-500/7 rounded-full blur-2xl animate-pulse delay-4000 opacity-50"></div>
-          
-          {/* Subtle elegant particles */}
-          <div className="absolute inset-0">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-1 h-1 bg-blue-400/30 rounded-full animate-float"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 15}s`,
-                  animationDuration: `${20 + Math.random() * 10}s`
-                }}
-              />
-            ))}
-          </div>
-          
-          {/* Elegant geometric grid overlay */}
-          <div className="absolute inset-0">
-            <div 
-              className="absolute inset-0 opacity-5"
-              style={{
-                backgroundImage: `linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px), 
-                                 linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px)`,
-                backgroundSize: '50px 50px',
-                animation: 'grid-move 30s linear infinite'
-              }}
-            />
-          </div>
-          
-
-          
-          {/* Grid pattern */}
-          <div 
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage: `
-                linear-gradient(cyan 1px, transparent 1px),
-                linear-gradient(90deg, cyan 1px, transparent 1px)
-              `,
-              backgroundSize: '50px 50px',
-              animation: 'grid-move 20s linear infinite'
-            }}
-          />
-          
-          {/* Enhanced scan lines */}
-          <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-400/15 to-transparent h-4 animate-scan shadow-2xl shadow-cyan-400/30"></div>
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/12 to-transparent w-3 animate-scan delay-3000 shadow-xl shadow-blue-400/25" style={{ animationDirection: 'reverse' }}></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-transparent via-purple-400/8 to-transparent h-2 w-2 animate-scan delay-6000 shadow-lg shadow-purple-400/20"></div>
-          </div>
-          
-          {/* Pulsing rings */}
-          <div className="absolute inset-0">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={`ring-${i}`}
-                className="absolute border-2 rounded-full animate-pulse-glow"
-                style={{
-                  width: `${100 + i * 80}px`,
-                  height: `${100 + i * 80}px`,
-                  left: `${20 + Math.random() * 60}%`,
-                  top: `${20 + Math.random() * 60}%`,
-                  borderColor: i % 3 === 0 ? 'rgba(34, 211, 238, 0.2)' : i % 3 === 1 ? 'rgba(59, 130, 246, 0.15)' : 'rgba(147, 51, 234, 0.1)',
-                  boxShadow: i % 3 === 0 ? '0 0 20px rgba(34, 211, 238, 0.3)' : i % 3 === 1 ? '0 0 15px rgba(59, 130, 246, 0.25)' : '0 0 10px rgba(147, 51, 234, 0.2)',
-                  animationDelay: `${i * 1.5}s`,
-                  animationDuration: `${4 + i * 0.5}s`
-                }}
-              />
-            ))}
-          </div>
-          
-          {/* Neural network connections */}
-          <div className="absolute inset-0 overflow-hidden">
-            <svg className="absolute inset-0 w-full h-full opacity-10">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <g key={`network-${i}`}>
-                  <line 
-                    x1={`${10 + i * 20}%`} 
-                    y1={`${20 + i * 15}%`} 
-                    x2={`${60 + i * 10}%`} 
-                    y2={`${70 - i * 10}%`} 
-                    stroke="url(#gradient1)" 
-                    strokeWidth="1"
-                    className="animate-pulse"
-                    style={{ animationDelay: `${i * 2}s` }}
-                  />
-                  <circle 
-                    cx={`${10 + i * 20}%`} 
-                    cy={`${20 + i * 15}%`} 
-                    r="2" 
-                    fill="cyan" 
-                    className="animate-pulse"
-                    style={{ animationDelay: `${i * 2}s` }}
-                  />
-                  <circle 
-                    cx={`${60 + i * 10}%`} 
-                    cy={`${70 - i * 10}%`} 
-                    r="2" 
-                    fill="blue" 
-                    className="animate-pulse"
-                    style={{ animationDelay: `${i * 2 + 1}s` }}
-                  />
-                </g>
-              ))}
-              <defs>
-                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="cyan" stopOpacity="0.3"/>
-                  <stop offset="50%" stopColor="blue" stopOpacity="0.6"/>
-                  <stop offset="100%" stopColor="purple" stopOpacity="0.3"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-        </div>
-        
-        {/* Lightning effects */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {Array.from({ length: 4 }).map((_, i) => (
+          {/* Floating orbs with smooth movement */}
+          {floatingOrbs.map((orb) => (
             <div
-              key={`lightning-${i}`}
-              className="absolute w-0.5 bg-gradient-to-b from-transparent via-cyan-300/90 to-transparent animate-lightning opacity-0 shadow-2xl shadow-cyan-300/80"
+              key={orb.id}
+              className="absolute rounded-full blur-3xl animate-drift opacity-30"
               style={{
-                height: `${200 + Math.random() * 400}px`,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 60}%`,
-                animationDelay: `${5 + Math.random() * 20}s`,
-                animationDuration: `0.2s`,
-                transform: `rotate(${-30 + Math.random() * 60}deg)`
+                width: `${orb.size}px`,
+                height: `${orb.size}px`,
+                left: `${orb.left}%`,
+                top: `${orb.top}%`,
+                background: `radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(30, 58, 138, 0.08) 50%, transparent 70%)`,
+                animationDelay: `${orb.delay}s`,
+                animationDuration: '25s'
               }}
             />
           ))}
-        </div>
-
-        {/* Holographic grid overlay */}
-        <div className="absolute inset-0 opacity-15 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent animate-hologram"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-400/20 to-transparent animate-hologram delay-2000"></div>
+          
+          {/* Elegant particles */}
+          {particles.map((particle) => (
+            <div
+              key={particle.id}
+              className="absolute bg-blue-400/40 rounded-full animate-float"
+              style={{
+                width: `${particle.size}px`,
+                height: `${particle.size}px`,
+                left: `${particle.left}%`,
+                top: `${particle.top}%`,
+                animationDelay: `${particle.delay}s`,
+                animationDuration: `${particle.duration}s`
+              }}
+            />
+          ))}
+          
+          {/* Geometric grid */}
+          <div 
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage: `linear-gradient(rgba(148, 163, 184, 0.3) 1px, transparent 1px), 
+                               linear-gradient(90deg, rgba(148, 163, 184, 0.3) 1px, transparent 1px)`,
+              backgroundSize: '60px 60px',
+              animation: 'grid-move 40s linear infinite'
+            }}
+          />
+          
+          {/* Subtle scan line */}
+          <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-400/5 to-transparent h-1 animate-scan"></div>
+          </div>
         </div>
         
         {/* Header */}
-        <header className="absolute top-0 left-0 right-0 z-40 bg-black/10 backdrop-blur-md border-b border-white/5">
+        <header className="absolute top-0 left-0 right-0 z-40 bg-black/20 backdrop-blur-xl border-b border-white/10">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-slate-600 to-blue-700 rounded-lg flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-lg">N</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-transform duration-300">
+                <span className="text-white font-bold text-xl">N</span>
               </div>
               <div className="flex flex-col">
                 <h1 className="text-white font-bold text-2xl tracking-tight">NeX Home</h1>
-                <span className="text-slate-400 text-xs font-medium tracking-wider uppercase">by Grupo Elite Ware</span>
+                <span className="text-blue-400/80 text-xs font-medium tracking-widest uppercase">Grupo Elite Ware</span>
               </div>
-              <div className="hidden lg:block h-8 w-px bg-slate-700 mx-4"></div>
-              <span className="text-slate-300 text-sm hidden lg:block font-light">Experiencias VR Inmobiliarias</span>
             </div>
             
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={() => setShowAssistant(true)}
-                className="px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 hover:text-white rounded-xl transition-all duration-300 text-sm border border-blue-500/30 hover:border-blue-400/50 backdrop-blur-sm"
+            <nav className="hidden md:flex items-center space-x-8">
+              <button 
+                onClick={() => setShowCatalog(false)}
+                className={`text-sm font-medium transition-all duration-300 ${!showCatalog ? 'text-white' : 'text-slate-400 hover:text-white'}`}
               >
-                💬 Asistente
+                Inicio
               </button>
+              <button 
+                onClick={() => setShowCatalog(true)}
+                className={`text-sm font-medium transition-all duration-300 ${showCatalog ? 'text-white' : 'text-slate-400 hover:text-white'}`}
+              >
+                Propiedades
+              </button>
+              <button 
+                onClick={() => setShowAssistant(true)}
+                className="text-sm font-medium text-slate-400 hover:text-white transition-all duration-300"
+              >
+                Asistente
+              </button>
+            </nav>
+            
+            <div className="flex items-center space-x-3">
               <button
                 onClick={toggleMute}
-                className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all duration-300 text-sm border border-white/10 hover:border-white/20 backdrop-blur-sm"
+                className="w-10 h-10 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all duration-300 text-sm border border-white/10 hover:border-white/20 backdrop-blur-sm flex items-center justify-center"
               >
                 {isMuted ? "🔇" : "🔊"}
               </button>
-              <div className="hidden md:flex items-center space-x-2 bg-white/5 rounded-xl px-3 py-2 border border-white/10">
+              <div className="hidden lg:flex items-center space-x-2 bg-green-500/10 rounded-xl px-4 py-2 border border-green-500/20">
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                <span className="text-white/60 text-xs font-medium">VR Ready</span>
+                <span className="text-green-400 text-xs font-medium">VR Ready</span>
               </div>
             </div>
           </div>
         </header>
 
         {/* Main Content */}
-        <div className="flex h-full pt-16">
+        <div className="h-full pt-20 overflow-hidden">
           
-          {/* Property Catalog */}
-          {!selectedProperty && (
-            <div className="w-full lg:w-96 bg-black/20 backdrop-blur-lg border-r border-white/5 overflow-y-auto">
-              <PropertyCatalog />
+          {/* Landing Page - Hero Section */}
+          {!selectedProperty && !showCatalog && (
+            <div className="h-full overflow-y-auto">
+              <div className="min-h-full flex flex-col">
+                
+                {/* Hero Section */}
+                <section className="flex-1 flex items-center justify-center px-6 py-12">
+                  <div className="max-w-6xl mx-auto w-full">
+                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                      
+                      {/* Left Content */}
+                      <div className="space-y-8 text-center lg:text-left">
+                        <div className="space-y-4">
+                          <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-2">
+                            <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                            <span className="text-blue-400 text-sm font-medium">Experiencia Inmersiva VR</span>
+                          </div>
+                          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                            El futuro de la
+                            <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                              búsqueda inmobiliaria
+                            </span>
+                          </h1>
+                          <p className="text-slate-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Explora propiedades exclusivas con tecnología VR de última generación. 
+                            Recorre cada espacio como si estuvieras ahí.
+                          </p>
+                        </div>
+                        
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                          <button
+                            onClick={() => setShowCatalog(true)}
+                            className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-2xl transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 flex items-center justify-center space-x-2"
+                          >
+                            <span>Ver Propiedades</span>
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                          </button>
+                          <button
+                            onClick={() => setShowAssistant(true)}
+                            className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white font-semibold rounded-2xl transition-all duration-300 border border-white/10 hover:border-white/20 flex items-center justify-center space-x-2"
+                          >
+                            <span>Hablar con Elena</span>
+                            <span className="text-xl">💬</span>
+                          </button>
+                        </div>
+
+                        {/* Stats */}
+                        <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
+                          <div className="text-center lg:text-left">
+                            <div className="text-3xl font-bold text-white">50+</div>
+                            <div className="text-slate-500 text-sm">Propiedades VR</div>
+                          </div>
+                          <div className="text-center lg:text-left">
+                            <div className="text-3xl font-bold text-white">360°</div>
+                            <div className="text-slate-500 text-sm">Experiencia Total</div>
+                          </div>
+                          <div className="text-center lg:text-left">
+                            <div className="text-3xl font-bold text-white">4K</div>
+                            <div className="text-slate-500 text-sm">Alta Definición</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right Content - Feature Cards */}
+                      <div className="hidden lg:block relative">
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-3xl blur-3xl"></div>
+                        <div className="relative grid gap-4">
+                          <div className="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-blue-500/30 transition-all duration-500 hover:scale-[1.02] group">
+                            <div className="flex items-start space-x-4">
+                              <div className="w-14 h-14 bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <span className="text-2xl">🥽</span>
+                              </div>
+                              <div className="flex-1">
+                                <h3 className="text-white font-semibold text-lg mb-1">Realidad Virtual Inmersiva</h3>
+                                <p className="text-slate-400 text-sm">Recorre cada habitación con visión 360° completa. Compatible con Meta Quest y navegadores WebXR.</p>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-cyan-500/30 transition-all duration-500 hover:scale-[1.02] group">
+                            <div className="flex items-start space-x-4">
+                              <div className="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-cyan-600/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <span className="text-2xl">🏠</span>
+                              </div>
+                              <div className="flex-1">
+                                <h3 className="text-white font-semibold text-lg mb-1">Modelos 3D Interactivos</h3>
+                                <p className="text-slate-400 text-sm">Explora modelos GLB de alta calidad con control total de cámara y perspectiva.</p>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-purple-500/30 transition-all duration-500 hover:scale-[1.02] group">
+                            <div className="flex items-start space-x-4">
+                              <div className="w-14 h-14 bg-gradient-to-br from-purple-500/20 to-purple-600/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <span className="text-2xl">✨</span>
+                              </div>
+                              <div className="flex-1">
+                                <h3 className="text-white font-semibold text-lg mb-1">Asistente Virtual Elena</h3>
+                                <p className="text-slate-400 text-sm">Tu guía personal para encontrar la propiedad perfecta con recomendaciones inteligentes.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Features Section - Mobile */}
+                <section className="lg:hidden px-6 py-8 space-y-4">
+                  <h2 className="text-xl font-bold text-white text-center mb-6">Características</h2>
+                  <div className="grid gap-4">
+                    <div className="bg-slate-900/40 backdrop-blur border border-white/10 rounded-xl p-5 flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center shrink-0">
+                        <span className="text-xl">🥽</span>
+                      </div>
+                      <div>
+                        <h3 className="text-white font-semibold">VR Inmersivo</h3>
+                        <p className="text-slate-400 text-sm">Experiencias 360° realistas</p>
+                      </div>
+                    </div>
+                    <div className="bg-slate-900/40 backdrop-blur border border-white/10 rounded-xl p-5 flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center shrink-0">
+                        <span className="text-xl">🏠</span>
+                      </div>
+                      <div>
+                        <h3 className="text-white font-semibold">Modelos 3D</h3>
+                        <p className="text-slate-400 text-sm">Calidad premium interactiva</p>
+                      </div>
+                    </div>
+                    <div className="bg-slate-900/40 backdrop-blur border border-white/10 rounded-xl p-5 flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center shrink-0">
+                        <span className="text-xl">✨</span>
+                      </div>
+                      <div>
+                        <h3 className="text-white font-semibold">Asistente Elena</h3>
+                        <p className="text-slate-400 text-sm">Tu guía personal VR</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Brands/Trust Section */}
+                <section className="px-6 py-8 border-t border-white/5">
+                  <div className="max-w-4xl mx-auto text-center">
+                    <p className="text-slate-500 text-sm mb-6 uppercase tracking-widest">Tecnología de Vanguardia</p>
+                    <div className="flex flex-wrap justify-center gap-8 items-center opacity-60">
+                      <div className="flex items-center space-x-2 text-slate-400">
+                        <span className="text-2xl">🎮</span>
+                        <span className="font-medium">WebXR</span>
+                      </div>
+                      <div className="flex items-center space-x-2 text-slate-400">
+                        <span className="text-2xl">🥽</span>
+                        <span className="font-medium">Meta Quest</span>
+                      </div>
+                      <div className="flex items-center space-x-2 text-slate-400">
+                        <span className="text-2xl">📱</span>
+                        <span className="font-medium">Multiplataforma</span>
+                      </div>
+                      <div className="flex items-center space-x-2 text-slate-400">
+                        <span className="text-2xl">🔒</span>
+                        <span className="font-medium">Seguro</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Footer */}
+                <footer className="px-6 py-6 border-t border-white/5 bg-black/20">
+                  <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold text-sm">N</span>
+                      </div>
+                      <span className="text-slate-400 text-sm">NeX Home by Grupo Elite Ware</span>
+                    </div>
+                    <p className="text-slate-500 text-sm">© 2025 Todos los derechos reservados</p>
+                  </div>
+                </footer>
+              </div>
             </div>
           )}
 
-          {/* Welcome Area for larger screens when no catalog */}
-          {!selectedProperty && (
-            <div className="hidden lg:flex flex-1 items-center justify-center relative">
-              {/* Refined background elements */}
-              <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-500/6 to-slate-600/4 rounded-full blur-3xl animate-pulse opacity-40"></div>
-                <div className="absolute bottom-1/3 right-1/4 w-48 h-48 bg-gradient-to-r from-slate-500/4 to-blue-600/6 rounded-full blur-3xl animate-pulse delay-3000 opacity-30"></div>
+          {/* Property Catalog View */}
+          {!selectedProperty && showCatalog && (
+            <div className="h-full flex">
+              <div className="w-full lg:w-[420px] bg-black/30 backdrop-blur-xl border-r border-white/10 overflow-y-auto">
+                <div className="p-4 border-b border-white/10 flex items-center justify-between">
+                  <button
+                    onClick={() => setShowCatalog(false)}
+                    className="flex items-center space-x-2 text-slate-400 hover:text-white transition-colors"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Volver</span>
+                  </button>
+                  <h2 className="text-white font-semibold">Catálogo de Propiedades</h2>
+                </div>
+                <PropertyCatalog />
               </div>
-              
-              <div className="text-center text-white space-y-8 max-w-2xl relative z-10">
-                <div className="w-24 h-24 bg-gradient-to-br from-slate-600 to-blue-700 rounded-2xl mx-auto flex items-center justify-center mb-8 shadow-xl transform hover:scale-105 transition-all duration-500">
-                  <span className="text-3xl font-bold text-white">N</span>
-                </div>
-                <div className="space-y-3">
-                  <h2 className="text-5xl font-bold tracking-tight text-white">
-                    Bienvenido a NeX Home
-                  </h2>
-                  <p className="text-slate-400 text-lg font-medium">by Grupo Elite Ware</p>
-                  <div className="w-32 h-px bg-gradient-to-r from-transparent via-slate-500 to-transparent mx-auto"></div>
-                </div>
-                <p className="text-slate-300 leading-relaxed text-lg font-light max-w-xl mx-auto">
-                  La nueva generación de búsqueda inmobiliaria con experiencias VR inmersivas. 
-                  Explora propiedades con tecnología de vanguardia.
-                </p>
-                <div className="grid grid-cols-2 gap-6 mt-10">
-                  <div className="bg-slate-900/40 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-slate-600/70 transition-all duration-300">
-                    <div className="text-blue-400 text-3xl mb-3">🥽</div>
-                    <h3 className="text-white font-semibold text-base mb-2">VR Inmersivo</h3>
-                    <p className="text-slate-400 text-sm">Experiencias 360° realistas</p>
+
+              {/* Welcome message for desktop */}
+              <div className="hidden lg:flex flex-1 items-center justify-center">
+                <div className="text-center space-y-6 max-w-md">
+                  <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-2xl mx-auto flex items-center justify-center">
+                    <span className="text-4xl">🏠</span>
                   </div>
-                  <div className="bg-slate-900/40 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-slate-600/70 transition-all duration-300">
-                    <div className="text-blue-400 text-3xl mb-3">🏠</div>
-                    <h3 className="text-white font-semibold text-base mb-2">Modelos 3D</h3>
-                    <p className="text-slate-400 text-sm">Calidad premium</p>
-                  </div>
-                </div>
-                <div className="bg-slate-900/30 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/30 mt-8">
-                  <p className="text-slate-300 text-base font-medium">💡 Usa auriculares VR para la experiencia completa</p>
+                  <h2 className="text-2xl font-bold text-white">Selecciona una propiedad</h2>
+                  <p className="text-slate-400">
+                    Elige una propiedad del catálogo para iniciar tu experiencia VR inmersiva
+                  </p>
                 </div>
               </div>
             </div>
@@ -282,14 +391,6 @@ function App() {
           )
         )}
 
-        {/* Footer Info for mobile */}
-        {!selectedProperty && (
-          <div className="absolute bottom-4 left-4 right-4 text-center lg:hidden">
-            <p className="text-white/70 text-sm">
-              Selecciona una propiedad para ver su video VR
-            </p>
-          </div>
-        )}
 
         {/* Virtual Assistant */}
         <VirtualAssistant 
