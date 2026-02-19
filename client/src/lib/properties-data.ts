@@ -159,5 +159,5 @@ export const properties: Property[] = [
       phone: "+34 600 789 012",
       email: "laura@inmovr.com"
     }
-  }
+  },
 ];
